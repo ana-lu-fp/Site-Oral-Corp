@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oral Corp — Clínica Odontológica Especializada</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="container nav-container">
+            <a href="index.html" class="logo" onclick="navigate('home'); return false;" aria-label="Oral Corp">
+                <img src="assets/logo-oral-corp.png" alt="Oral Corp — Clínica Odontológica Especializada">
+            </a>
+
+            <nav class="nav-links" id="desktopNav">
+                <a href="#home" onclick="navigate('home'); return false;" class="active">Início</a>
+                <a href="#sobre" onclick="navigate('sobre'); return false;">Sobre</a>
+                <a href="#espaco" onclick="navigate('espaco'); return false;">Nosso Espaço</a>
+                <a href="#equipe" onclick="navigate('equipe'); return false;">Dentistas & Formação</a>
+                <a href="#procedimentos" onclick="navigate('procedimentos'); return false;">Procedimentos</a>
+                <a href="#feedback" onclick="navigate('feedback'); return false;">Depoimentos</a>
+                <a href="#contato" onclick="navigate('contato'); return false;">Contato</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button type="button" class="btn-cart interactive-btn" onclick="toggleCartDrawer()">
+                    <i data-lucide="info" style="width:18px; height:18px;"></i>
+                    <span class="cart-label">Mais informações</span>
+                    <span>(<span id="cartCount">0</span>)</span>
+                </button>
+                <button type="button" class="mobile-menu-btn interactive-btn" onclick="toggleMobileMenu()" aria-label="Abrir menu">
+                    <svg width="24" height="20" viewBox="0 0 24 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="24" height="3.2" rx="1.6" fill="currentColor"/>
+                        <rect y="8.4" width="24" height="3.2" rx="1.6" fill="currentColor"/>
+                        <rect y="16.8" width="24" height="3.2" rx="1.6" fill="currentColor"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- MENU MOBILE -->
+        <div class="mobile-nav-drawer" id="mobileNavDrawer">
+            <a href="#home" onclick="navigate('home'); toggleMobileMenu(); return false;" class="interactive-btn">Início</a>
+            <a href="#sobre" onclick="navigate('sobre'); toggleMobileMenu(); return false;" class="interactive-btn">Sobre a Clínica</a>
+            <a href="#procedimentos" onclick="navigate('procedimentos'); toggleMobileMenu(); return false;" class="interactive-btn">Procedimentos</a>
+            <a href="#espaco" onclick="navigate('espaco'); toggleMobileMenu(); return false;" class="interactive-btn">Consultório</a>
+            <a href="#equipe" onclick="navigate('equipe'); toggleMobileMenu(); return false;" class="interactive-btn">Dentistas & Formação</a>
+            <a href="#feedback" onclick="navigate('feedback'); toggleMobileMenu(); return false;" class="interactive-btn">Depoimentos</a>
+            <a href="#contato" onclick="navigate('contato'); toggleMobileMenu(); return false;" class="interactive-btn">Agendamento</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- VIEW: INÍCIO -->
+        <section id="view-home" class="view active">
+            <div class="hero">
+                <div class="container hero-grid">
+                    <div class="hero-content">
+                        <span class="hero-badge">
+                            Oral Corp • Clínica Odontológica Especializada
+                        </span>
+                        <h1>O sorriso perfeito que você sempre <span>sonhou</span>.</h1>
+                        <p>Tratamentos odontológicos especializados, ortodontia, estética dental e reabilitação com tecnologia, cuidado e conforto absoluto.</p>
+                        <button type="button" class="btn-primary interactive-btn" onclick="navigate('procedimentos')">
+                            Ver Procedimentos <i data-lucide="arrow-right" style="width:18px; height:18px;"></i>
+                        </button>
+                    </div>
+                    <div class="hero-image-wrap">
+                        <img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80" alt="Sorriso Paciente Oral Corp" class="hero-main-img interactive-btn" style="cursor:default;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEÇÃO SOBRE NA HOME -->
+            <div class="about-section">
+                <div class="container about-grid">
+                    <div>
+                        <span class="card-tag">Nossa Missão</span>
+                        <h2 style="font-family:'Fraunces', serif; font-size:2.2rem; margin:10px 0 20px; color:var(--brand-dark);">Transformando Vidas Através do Sorriso</h2>
+                        <p style="color:var(--brand-text); margin-bottom:16px;">A <strong>Oral Corp</strong> une profissionais especializados e atendimento humanizado em um ambiente pensado para o seu bem-estar.</p>
+                        <p style="color:var(--brand-text); margin-bottom:24px;">Oferecemos avaliação detalhada, orientação transparente e protocolos focados em saúde bucal e estética natural.</p>
+                        <button type="button" class="btn-primary interactive-btn" onclick="navigate('sobre')">Saiba Mais</button>
+                    </div>
+                    <div>
+                        <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=700&q=80" alt="Clínica Odontológica Oral Corp" style="width:100%; border-radius:24px; box-shadow:var(--sombra-card); object-fit:cover; height:340px;" class="interactive-btn">
+                    </div>
+                </div>
+            </div>
+
+            <!-- CARROSSEL DE IMAGENS -->
+            <div class="container section">
+                <h2 class="section-title">Conheça Nosso Espaço & Casos</h2>
+                <div class="carousel-container interactive-btn" style="cursor:default;">
+                    <div class="carousel-track" id="carouselTrack">
+                        <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=1200&q=80" alt="Consultório moderno"></div>
+                        <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=80" alt="Equipe médica especializada"></div>
+                        <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=80" alt="Recepção acolhedora"></div>
+                        <div class="carousel-slide"><img src="https://images.unsplash.com/photo-1584515979956-d9f6e5d09982?auto=format&fit=crop&w=1200&q=80" alt="Tecnologia de ponta"></div>
+                    </div>
+                    <button type="button" class="carousel-btn carousel-prev interactive-btn" onclick="moveCarousel(-1)" aria-label="Slide anterior"><i data-lucide="chevron-left"></i></button>
+                    <button type="button" class="carousel-btn carousel-next interactive-btn" onclick="moveCarousel(1)" aria-label="Próximo slide"><i data-lucide="chevron-right"></i></button>
+                </div>
+            </div>
+
+            <!-- PROCEDIMENTOS EM DESTAQUE -->
+            <div class="container section">
+                <h2 class="section-title">Procedimentos em Destaque</h2>
+                <div class="cards-grid" id="homeProceduresGrid"></div>
+            </div>
+
+            <!-- DEPOIMENTOS -->
+            <div class="container section">
+                <h2 class="section-title">O que Nossos Pacientes Dizem</h2>
+                <div class="testimonials-grid" id="homeTestimonialsGrid"></div>
+            </div>
+        </section>
+
+        <!-- VIEW: EQUIPE DE DENTISTAS -->
+        <section id="view-equipe" class="view">
+            <div class="container section">
+                <h2 class="section-title">Nossa Equipe de Dentistas & Formação</h2>
+                <p style="text-align:center; color:var(--brand-text); max-width:700px; margin:0 auto 40px auto;">Profissionais qualificados e dedicados à saúde bucal, estética e bem-estar dos pacientes.</p>
+                <div class="cards-grid" id="dentistsGrid">
+                    <div class="procedure-card interactive-btn">
+                        <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=600&q=80" alt="Dr. Ricardo Santos"></div>
+                        <div class="card-body">
+                            <div>
+                                <span class="card-tag">Oral Corp</span>
+                                <h3>Dr. Ricardo Santos</h3>
+                                <p><strong>Especialidade:</strong> Implantodontia & Cirurgia</p>
+                                <p style="font-size:0.88rem; color:var(--brand-text); margin-top:8px;">Atuação focada em reabilitação oral e planejamento seguro.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="procedure-card interactive-btn">
+                        <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=600&q=80" alt="Dra. Fernanda Lima"></div>
+                        <div class="card-body">
+                            <div>
+                                <span class="card-tag">Oral Corp</span>
+                                <h3>Dra. Fernanda Lima</h3>
+                                <p><strong>Especialidade:</strong> Estética Dental & Restauração</p>
+                                <p style="font-size:0.88rem; color:var(--brand-text); margin-top:8px;">Especialista em harmonização do sorriso e estética conservadora.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="procedure-card interactive-btn">
+                        <div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=600&q=80" alt="Dr. Lucas Almeida"></div>
+                        <div class="card-body">
+                            <div>
+                                <span class="card-tag">Oral Corp</span>
+                                <h3>Dr. Lucas Almeida</h3>
+                                <p><strong>Especialidade:</strong> Ortodontia</p>
+                                <p style="font-size:0.88rem; color:var(--brand-text); margin-top:8px;">Foco em alinhamento dental, função mastigatória e conforto.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW: SOBRE -->
+        <section id="view-sobre" class="view">
+            <div class="container section" style="max-width:800px;">
+                <h2 class="section-title">Sobre a Oral Corp</h2>
+                <p style="color:var(--brand-text); font-size:1.1rem; margin-bottom:20px;">A <strong>Oral Corp</strong> é uma clínica odontológica especializada focada em cuidar do seu sorriso com ética, precisão e atenção individualizada.</p>
+                <p style="color:var(--brand-text); font-size:1.1rem; margin-bottom:20px;">Nosso compromisso é oferecer tratamentos claros, confortáveis e alinhados às necessidades reais de cada paciente.</p>
+                <div style="margin-top:40px; display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+                    <div style="background:#fff; padding:24px; border-radius:16px; border:1px solid var(--borda);" class="interactive-btn">
+                        <h3 style="color:var(--brand-primary); margin-bottom:8px;">Visão</h3>
+                        <p style="font-size:0.95rem; color:var(--brand-text);">Ser referência em confiança, cuidado próximo e resultados odontológicos naturais.</p>
+                    </div>
+                    <div style="background:#fff; padding:24px; border-radius:16px; border:1px solid var(--borda);" class="interactive-btn">
+                        <h3 style="color:var(--brand-primary); margin-bottom:8px;">Valores</h3>
+                        <p style="font-size:0.95rem; color:var(--brand-text);">Ética, transparência, segurança e respeito em cada consulta.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW: ESPAÇO -->
+        <section id="view-espaco" class="view">
+            <div class="container section">
+                <h2 class="section-title">Nossa Estrutura</h2>
+                <p style="text-align:center; color:var(--brand-text); max-width:650px; margin:0 auto 30px auto;">Ambientes acolhedores, higiene rigorosa e conforto para você e sua família.</p>
+                <div class="cards-grid">
+                    <div class="procedure-card interactive-btn"><div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1629909615184-74f495363b67?auto=format&fit=crop&w=600&q=80" alt="Consultório"></div><div class="card-body"><h3>Consultórios Modernos</h3><p>Equipados para um atendimento tranquilo e seguro.</p></div></div>
+                    <div class="procedure-card interactive-btn"><div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=600&q=80" alt="Equipe Especializada"></div><div class="card-body"><h3>Equipe Especializada</h3><p>Profissionais atualizados e planejamento personalizado para cada sorriso.</p></div></div>
+                    <div class="procedure-card interactive-btn"><div class="card-img-wrap"><img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=600&q=80" alt="Recepção"></div><div class="card-body"><h3>Recepção Acolhedora</h3><p>Espaço pensado para o seu conforto desde a chegada.</p></div></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW: PROCEDIMENTOS -->
+        <section id="view-procedimentos" class="view">
+            <div class="container section">
+                <h2 class="section-title">Catálogo de Procedimentos</h2>
+                <div style="display:grid; grid-template-columns: 1fr 260px; gap:16px; margin-bottom:28px;">
+                    <input type="text" id="procedureSearch" placeholder="Buscar procedimento (ex: estética, aparelho, limpeza)..." oninput="renderProcedures()" style="padding:12px 16px; border-radius:12px; border:1px solid var(--borda); background:#fff; font-size:0.95rem;" class="interactive-btn">
+                    <select id="procedureCategoryFilter" onchange="renderProcedures()" style="padding:12px 16px; border-radius:12px; border:1px solid var(--borda); background:#fff; font-size:0.95rem;" class="interactive-btn">
+                        <option value="Todas">Todas as Categorias</option>
+                        <option value="Estética">Estética Dental</option>
+                        <option value="Prevenção">Prevenção & Clareamento</option>
+                    </select>
+                </div>
+                <div class="cards-grid" id="allProceduresGrid"></div>
+            </div>
+        </section>
+
+        <!-- VIEW: FEEDBACK -->
+        <section id="view-feedback" class="view">
+            <div class="container section">
+                <h2 class="section-title">Depoimentos dos Pacientes</h2>
+                <div class="testimonials-grid" id="fullTestimonialsGrid"></div>
+            </div>
+        </section>
+
+        <!-- VIEW: CONTATO -->
+        <section id="view-contato" class="view">
+            <div class="container section">
+                <h2 class="section-title">Agende sua Consulta</h2>
+                <div style="background:#fff; border:1px solid var(--borda); border-radius:24px; padding:32px; max-width:600px; margin:0 auto;" class="interactive-btn">
+                    <form onsubmit="scheduleWhatsApp(event)">
+                        <div style="margin-bottom:16px;">
+                            <label style="display:block; font-weight:700; margin-bottom:6px; font-size:0.9rem;">Nome Completo</label>
+                            <input type="text" id="patientName" required placeholder="Seu nome" style="width:100%; padding:12px; border:1px solid var(--borda); border-radius:10px;" class="interactive-btn">
+                        </div>
+                        <div style="margin-bottom:16px;">
+                            <label style="display:block; font-weight:700; margin-bottom:6px; font-size:0.9rem;">Procedimento de Interesse</label>
+                            <select id="patientService" style="width:100%; padding:12px; border:1px solid var(--borda); border-radius:10px; background:#fff;" class="interactive-btn">
+                                <option value="Avaliação Geral">Avaliação Geral</option>
+                                <option value="Clareamento a Laser Avançado">Clareamento a Laser Avançado</option>
+                                <option value="Ortodontia & Alinhadores Estéticos">Ortodontia & Alinhadores Estéticos</option>
+                                <option value="Estética & Restauração Dental">Estética & Restauração Dental</option>
+                                <option value="Limpeza Preventiva & Profilaxia">Limpeza Preventiva & Profilaxia</option>
+                            </select>
+                        </div>
+                        <div style="margin-bottom:24px;">
+                            <label style="display:block; font-weight:700; margin-bottom:6px; font-size:0.9rem;">Data Preferida</label>
+                            <input type="date" id="patientDate" required style="width:100%; padding:12px; border:1px solid var(--borda); border-radius:10px;" class="interactive-btn">
+                        </div>
+                        <button type="submit" class="btn-primary interactive-btn" style="width:100%; justify-content:center; background:#25D366;">
+                            <i data-lucide="message-circle" style="width:18px; height:18px;"></i> Agendar via WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- GAVETA LATERAL: MAIS INFORMAÇÕES -->
+    <div class="drawer-overlay" id="drawerOverlay" onclick="toggleCartDrawer()"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="drawer-header">
+            <h3 style="font-size:1.15rem; font-weight:700; color:var(--brand-dark);">Mais Informações</h3>
+            <button type="button" class="interactive-btn" onclick="toggleCartDrawer()" aria-label="Fechar" style="background:#fff; border:1px solid var(--borda); width:36px; height:36px; border-radius:10px; display:flex; align-items:center; justify-content:center;"><i data-lucide="x"></i></button>
+        </div>
+        <div class="drawer-body" id="drawerCartItems">
+            <p style="color:var(--brand-text);">Nenhum procedimento adicionado para mais informações.</p>
+        </div>
+        <div class="drawer-footer">
+            <button type="button" class="btn-primary interactive-btn cart-checkout-btn" style="width:100%; justify-content:center; background:#25D366;" onclick="sendInfoWhatsApp()">
+                <i data-lucide="message-circle" style="width:18px; height:18px;"></i> Enviar ao WhatsApp (41) 98718-4702
+            </button>
+            <div style="margin-top:14px;">
+                <ul style="list-style:none;">
+                    <li><a href="https://wa.me/5541987184702" target="_blank" rel="noopener" style="color:var(--brand-primary); font-weight:600; font-size:0.9rem; text-decoration:none; display:inline-flex; align-items:center; gap:4px;"><i data-lucide="chevron-right" style="width:14px; height:14px;"></i> WhatsApp Direto: (41) 98718-4702</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <a href="index.html" class="logo" style="margin-bottom:12px; display:inline-flex;" aria-label="Oral Corp">
+                    <img src="assets/logo-oral-corp.png" alt="Oral Corp — Clínica Odontológica Especializada">
+                </a>
+                <p style="font-size:0.9rem; color:var(--brand-text); max-width:300px;">Clínica Odontológica Especializada — cuidado, estética e saúde do seu sorriso.</p>
+            </div>
+            <div>
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="#home" onclick="navigate('home'); return false;">Início</a></li>
+                    <li><a href="#sobre" onclick="navigate('sobre'); return false;">Sobre</a></li>
+                    <li><a href="#espaco" onclick="navigate('espaco'); return false;">Nosso Espaço</a></li>
+                    <li><a href="#equipe" onclick="navigate('equipe'); return false;">Dentistas & Formação</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Serviços</h4>
+                <ul>
+                    <li><a href="#procedimentos" onclick="navigate('procedimentos'); return false;">Procedimentos</a></li>
+                    <li><a href="#feedback" onclick="navigate('feedback'); return false;">Depoimentos</a></li>
+                    <li><a href="#contato" onclick="navigate('contato'); return false;">Contato</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Atendimento</h4>
+                <ul>
+                    <li><a href="#espaco" onclick="navigate('espaco'); return false;"><i data-lucide="chevron-right" style="width:14px; height:14px;"></i> Consultório / Espaço</a></li>
+                    <li><a href="#contato" onclick="navigate('contato'); return false;"><i data-lucide="chevron-right" style="width:14px; height:14px;"></i> Agendar Horário</a></li>
+                    <li><a href="https://wa.me/5541987184702" target="_blank" rel="noopener"><i data-lucide="chevron-right" style="width:14px; height:14px;"></i> WhatsApp Direto</a></li>
+                </ul>
+                <p style="font-size:0.9rem; margin-top:10px;">WhatsApp: (41) 98718-4702</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Oral Corp — Todos os direitos reservados</span>
+            <a href="admin.html" class="hidden-owner-link" title="Área Restrita">.</a>
+        </div>
+    </footer>
+
+    <script src="js/store.js"></script>
+    <script>
+        function toggleMobileMenu() {
+            const drawer = document.getElementById("mobileNavDrawer");
+            if (drawer) drawer.classList.toggle("open");
+        }
+    </script>
+</body>
+</html>
